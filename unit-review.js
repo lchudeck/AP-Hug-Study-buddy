@@ -12,24 +12,27 @@
   function seen(){try{return JSON.parse((window.APStudyReliability?.storage||localStorage).getItem(seenKey)||'{}')}catch(e){return {}}} function saveSeen(v){(window.APStudyReliability?.storage||localStorage).setItem(seenKey,JSON.stringify(v));}
   function baseFor(unit){
     const rows=quiz.filter(q=>Number(String(q[0]).replace(/\D/g,''))===unit),topics=TOPICS[unit];
-    const base=rows.map((q,i)=>({id:`ur-base-${unit}-${i+1}`,unit,topic:String(q.topic||window.APHGTopicSkillMastery?.topicFromQuestion(q)||topics[i%topics.length]),prompt:q[1],choices:q[2],answer:q[3],explain:q[4],stimulus:q.stimulus||q.visual||''}));
+    const base=rows.map((q,i)=>({id:`ur-base-${unit}-${i+1}`,unit,topic:String(q.topic||window.APHGTopicSkillMastery?.topicFromQuestion(q)||topics[i%topics.length]),prompt:q[1],choices:q[2],answer:q[3],explain:q[4],stimulus:q.stimulus||q.visual||'',difficulty:q.difficulty}));
     const extras=[...(window.APHG_IMAGE_MCQ_BANK||[]),...(window.APHG_STIMULUS_SET_QUESTIONS||[]),...(window.APHG_STIMULUS_SET_QUESTIONS_EXTRA||[]),...(window.APHG_REAL_DATA_QUESTIONS||[])].filter(q=>q.unit===unit).map((q,i)=>({id:q.id||`ur-extra-${unit}-${i}`,unit,topic:q.topic||topics[i%topics.length],prompt:q.prompt||q.q,choices:q.choices,answer:q.answer,explain:q.explain,stimulus:q.stimulus||q.visual,setId:q.setId}));
-    return base.concat(extras);
+    const curated=unit<=4?(window.APHG_UNIFIED_AP_BANK||[]).filter(q=>q.unit===unit):[];
+    return base.concat(extras,curated);
   }
   // A retry is a different item testing the same CED topic. We do not merely prepend
   // "Choose the best answer" to the same stem, because that rewards memorizing wording.
   function variants(unit){return baseFor(unit).map(q=>({...q,choices:[...q.choices]}));}
   function build(unit,count,mode){
     count=Math.min(Number(count)||10,60);
-    const pool=variants(unit),memory=seen(),key=`u${unit}-${mode}`,recentIds=new Set(memory[key]||[]);
+    const pool=variants(unit).filter(q=>mode!=='quick'||q.quality!=='unified-v1'),memory=seen(),key=`u${unit}-${mode}`,recentIds=new Set(memory[key]||[]);
     const fresh=shuffle(pool.filter(q=>!recentIds.has(q.id))),recent=shuffle(pool.filter(q=>recentIds.has(q.id)));
+    const prioritize=unit<=4&&mode==='challenge';
+    const rank=q=>q.quality==='unified-v1'?3:q.difficulty===3||q.stimulus?2:/^Which term best matches this definition/i.test(q.prompt)?0:1;
     const picked=[],used=new Set();
     const add=q=>{if(q&&picked.length<count&&!used.has(q.id)){picked.push(q);used.add(q.id);}};
     // Cover every CED topic, preferring an unseen item. Then use every remaining
     // unseen question before repeating anything from the previous attempt.
-    for(const t of TOPICS[unit])add(fresh.find(q=>q.topic===t)||recent.find(q=>q.topic===t));
-    for(const q of fresh)add(q);
-    for(const q of recent)add(q);
+    const candidates=prioritize?[...fresh,...recent].sort((a,b)=>rank(b)-rank(a)):[...fresh,...recent];
+    for(const t of TOPICS[unit])add(candidates.find(q=>q.topic===t));
+    for(const q of candidates)add(q);
     let deck=picked.map(q=>({...q,choices:shuffle(q.choices)}));if(mode==='challenge')deck=deck.sort((a,b)=>(b.stimulus?1:0)-(a.stimulus?1:0));else deck=shuffle(deck);
     memory[key]=deck.map(q=>q.id).slice(-100);saveSeen(memory);return deck;
   }

@@ -48,3 +48,24 @@ for(let unit=1;unit<=7;unit++){
 }
 
 console.log('Unified question quality passed: 21 original application items rotate across three balanced exams, with no definition-matching stems.');
+
+// Exercise the same deck builder the Unit Review buttons call.
+for(let unit=1;unit<=4;unit++){
+  const quick=sandbox.__unitReviewBuild(unit,10,'quick');
+  const standard=sandbox.__unitReviewBuild(unit,35,'standard');
+  const challenge=sandbox.__unitReviewBuild(unit,35,'challenge');
+  const repeat=sandbox.__unitReviewBuild(unit,35,'challenge');
+  assert.equal(quick.length,10);
+  assert.equal(standard.length,35);
+  assert.ok(quick.every(q=>q.quality!=='unified-v1'));
+  for(const deck of [challenge,repeat]){
+    assert.equal(deck.length,35);
+    assert.equal(new Set(deck.map(q=>q.id)).size,35);
+    for(const topic of sandbox.__unitReviewTopics[unit])assert.ok(deck.some(q=>q.topic===topic),`Challenge must cover ${topic}`);
+    const selected=deck.filter(q=>q.quality==='unified-v1');
+    assert.equal(selected.length,3);
+    assert.ok(selected.some(q=>q.stimulus));
+    assert.ok(deck.every(q=>q.choices.includes(q.answer)));
+    assert.ok(deck.every(q=>!/^Which term best matches this definition/i.test(q.prompt)));
+  }
+}
