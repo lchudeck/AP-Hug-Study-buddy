@@ -15,7 +15,7 @@
     const rows=quiz.filter(q=>Number(String(q[0]).replace(/\D/g,''))===unit),topics=TOPICS[unit];
     const base=rows.map((q,i)=>({id:`ur-base-${unit}-${i+1}`,unit,topic:String(q.topic||window.APHGTopicSkillMastery?.topicFromQuestion(q)||topics[i%topics.length]),prompt:q[1],choices:q[2],answer:q[3],explain:q[4],stimulus:q.stimulus||q.visual||'',difficulty:q.difficulty}));
     const extras=[...(window.APHG_IMAGE_MCQ_BANK||[]),...(window.APHG_STIMULUS_SET_QUESTIONS||[]),...(window.APHG_STIMULUS_SET_QUESTIONS_EXTRA||[]),...(window.APHG_REAL_DATA_QUESTIONS||[])].filter(q=>q.unit===unit).map((q,i)=>({id:q.id||`ur-extra-${unit}-${i}`,unit,topic:q.topic||topics[i%topics.length],prompt:q.prompt||q.q,choices:q.choices,answer:q.answer,explain:q.explain,stimulus:q.stimulus||q.visual,setId:q.setId}));
-    const curated=unit<=4?(window.APHG_UNIFIED_AP_BANK||[]).filter(q=>q.unit===unit):[];
+    const curated=unit<=5?(window.APHG_UNIFIED_AP_BANK||[]).filter(q=>q.unit===unit):[];
     return base.concat(extras,curated,extension[unit]||[]);
   }
   // A retry is a different item testing the same CED topic. We do not merely prepend
@@ -23,11 +23,11 @@
   function variants(unit){return baseFor(unit).map(q=>({...q,choices:[...q.choices]}));}
   function build(unit,count,mode){
     count=Math.min(Number(count)||10,60);
-    const rotate=unit<=4&&mode!=='quick';
+    const rotate=unit<=5&&mode!=='quick';
     const pool=variants(unit).filter(q=>mode!=='quick'||!q.quality),memory=seen(),key=`u${unit}-${mode}`,history=memory[key]||[],recentIds=new Set(history);
     const fresh=shuffle(pool.filter(q=>!recentIds.has(q.id))),recent=shuffle(pool.filter(q=>recentIds.has(q.id)));
     if(rotate)recent.sort((a,b)=>history.indexOf(a.id)-history.indexOf(b.id));
-    const prioritize=unit<=4&&mode==='challenge';
+    const prioritize=unit<=5&&mode==='challenge';
     const rank=q=>q.quality&&!recentIds.has(q.id)?3:(q.difficulty===3||q.stimulus)&&!recentIds.has(q.id)?2:/^Which term best matches this definition/i.test(q.prompt)?0:1;
     const picked=[],used=new Set();
     const add=q=>{if(q&&picked.length<count&&!used.has(q.id)){picked.push(q);used.add(q.id);}};
@@ -50,7 +50,7 @@
   window.urUnit=u=>{request++;s.unit=Number(u);s.view='home';render();};
   window.urStart=async(m,c)=>{
     const ticket=++request;
-    if(s.unit<=4&&m!=='quick'){
+    if(s.unit<=5&&m!=='quick'){
       await (loading??=fetch('data/unit-review-extension.json').then(r=>r.json()).then(data=>{extension=data;}).catch(()=>{loading=null;}));
       if(ticket!==request||active!=='unitReview')return;
     }

@@ -78,15 +78,15 @@ for(let unit=1;unit<=4;unit++){
 (async()=>{
   const extension=JSON.parse(fs.readFileSync('data/unit-review-extension.json','utf8'));
   const items=Object.values(extension).flat();
-  assert.equal(items.length,24);
-  assert.equal(new Set(items.map(q=>q.id)).size,24);
-  assert.equal(new Set(items.map(q=>q.prompt)).size,24);
+  assert.equal(items.length,37);
+  assert.equal(new Set(items.map(q=>q.id)).size,37);
+  assert.equal(new Set(items.map(q=>q.prompt)).size,37);
   let loads=0;
   sandbox.fetch=async()=>{loads++;return {json:async()=>extension};};
   vm.runInContext('active="unitReview"',sandbox);
   const storage=sandbox.APStudyReliability?.storage||sandbox.localStorage;
   storage.removeItem('aphgUnitReviewRecentV2');
-  for(let unit=1;unit<=4;unit++){
+  for(let unit=1;unit<=5;unit++){
     const before=sandbox.__unitReviewVariants(unit).length;
     sandbox.urUnit(unit);
     await sandbox.urStart('challenge',35);
@@ -94,7 +94,7 @@ for(let unit=1;unit<=4;unit++){
     const pool=sandbox.__unitReviewVariants(unit);
     if(unit===1)assert.equal(pool.length,before+6);
     const fresh=pool.filter(q=>q.quality==='unit-extension');
-    assert.equal(fresh.length,6);
+    assert.equal(fresh.length,unit===5?13:6);
     for(const q of fresh){
       assert.ok(sandbox.__unitReviewTopics[unit].includes(q.topic));
       assert.equal(q.choices.length,4);
@@ -108,5 +108,5 @@ for(let unit=1;unit<=4;unit++){
     assert.ok(sandbox.__unitReviewBuild(unit,10,'quick').every(q=>q.quality!=='unit-extension'));
   }
   assert.equal(loads,1);
-  console.log('Supplemental bank loaded once. All 24 fresh items reach Harder Practice across Units 1–4.');
+  console.log('Supplemental bank loaded once. All 37 supplemental items reach Harder Practice across Units 1–5.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
