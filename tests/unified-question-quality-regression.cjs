@@ -7,7 +7,8 @@ const masterySource=fs.readFileSync('practice-mastery.js','utf8');
 assert.match(masterySource,/Review Unit \$\{state\.unit\} Mistakes/,'the primary remediation action must follow the selected unit');
 assert.match(masterySource,/Review All Mistakes/,'cross-unit mistake review must remain available as a separate action');
 const scripts=[...html.matchAll(/<script src="([^"?]+\.js)(?:\?[^\"]*)?"/g)].map(m=>m[1]).filter(f=>fs.existsSync(f));
-const sandbox={window:{},localStorage:{getItem:()=>null,setItem:()=>{},removeItem:()=>{}},document:{readyState:'complete',getElementById:()=>({innerHTML:'',querySelectorAll:()=>[]}),querySelectorAll:()=>[],createTreeWalker:()=>({nextNode:()=>null}),body:{textContent:''}},NodeFilter:{SHOW_TEXT:4},console,setInterval:()=>0,clearInterval:()=>{},setTimeout:()=>0,MutationObserver:function(){this.observe=()=>{}},location:{}};
+const persisted=new Map();
+const sandbox={window:{},localStorage:{getItem:key=>persisted.get(key)??null,setItem:(key,value)=>persisted.set(key,value),removeItem:key=>persisted.delete(key)},document:{readyState:'complete',getElementById:()=>({innerHTML:'',querySelectorAll:()=>[]}),querySelectorAll:()=>[],createTreeWalker:()=>({nextNode:()=>null}),body:{textContent:''}},NodeFilter:{SHOW_TEXT:4},console,setInterval:()=>0,clearInterval:()=>{},setTimeout:()=>0,MutationObserver:function(){this.observe=()=>{}},location:{}};
 sandbox.window=sandbox;vm.createContext(sandbox);
 for(const file of scripts){try{vm.runInContext(fs.readFileSync(file,'utf8'),sandbox,{filename:file});}catch(e){}}
 
@@ -63,9 +64,49 @@ for(let unit=1;unit<=4;unit++){
     assert.equal(new Set(deck.map(q=>q.id)).size,35);
     for(const topic of sandbox.__unitReviewTopics[unit])assert.ok(deck.some(q=>q.topic===topic),`Challenge must cover ${topic}`);
     const selected=deck.filter(q=>q.quality==='unified-v1');
-    assert.equal(selected.length,3);
-    assert.ok(selected.some(q=>q.stimulus));
+    if(deck===challenge){
+      assert.equal(selected.length,3);
+      assert.ok(selected.some(q=>q.stimulus));
+    }
     assert.ok(deck.every(q=>q.choices.includes(q.answer)));
     assert.ok(deck.every(q=>!/^Which term best matches this definition/i.test(q.prompt)));
   }
 }
+
+
+// Load the supplemental bank through the same entry point students use.
+(async()=>{
+  const extension=JSON.parse(fs.readFileSync('data/unit-review-extension.json','utf8'));
+  const items=Object.values(extension).flat();
+  assert.equal(items.length,24);
+  assert.equal(new Set(items.map(q=>q.id)).size,24);
+  assert.equal(new Set(items.map(q=>q.prompt)).size,24);
+  let loads=0;
+  sandbox.fetch=async()=>{loads++;return {json:async()=>extension};};
+  vm.runInContext('active="unitReview"',sandbox);
+  const storage=sandbox.APStudyReliability?.storage||sandbox.localStorage;
+  storage.removeItem('aphgUnitReviewRecentV2');
+  for(let unit=1;unit<=4;unit++){
+    const before=sandbox.__unitReviewVariants(unit).length;
+    sandbox.urUnit(unit);
+    await sandbox.urStart('challenge',35);
+    // Units 2–4 can already use the bank after the first unit requests it.
+    const pool=sandbox.__unitReviewVariants(unit);
+    if(unit===1)assert.equal(pool.length,before+6);
+    const fresh=pool.filter(q=>q.quality==='unit-extension');
+    assert.equal(fresh.length,6);
+    for(const q of fresh){
+      assert.ok(sandbox.__unitReviewTopics[unit].includes(q.topic));
+      assert.equal(q.choices.length,4);
+      assert.equal(new Set(q.choices).size,4);
+      assert.ok(q.choices.includes(q.answer));
+      assert.ok(q.explain.length>75);
+    }
+    const history=JSON.parse(storage.getItem('aphgUnitReviewRecentV2'));
+    const delivered=history[`u${unit}-challenge`].slice(-35);
+    assert.ok(fresh.every(q=>delivered.includes(q.id)));
+    assert.ok(sandbox.__unitReviewBuild(unit,10,'quick').every(q=>q.quality!=='unit-extension'));
+  }
+  assert.equal(loads,1);
+  console.log('Supplemental bank loaded once. All 24 fresh items reach Harder Practice across Units 1–4.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

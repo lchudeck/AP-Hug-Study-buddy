@@ -1,0 +1,418 @@
+{
+  "1": [
+    {
+      "id": "ur-extension-1.1-1",
+      "unit": 1,
+      "topic": "1.1",
+      "prompt": "A news outlet claims that an outbreak is most severe in the counties shaded darkest on its map. The map shows total cases. Which revision best tests the claim?",
+      "choices": [
+        "Use dot density to show the location of cases within each county.",
+        "Shade counties by cases per 100,000 residents.",
+        "Scale symbols by the number of hospital beds in each county.",
+        "Shade counties by the change in case counts since last week."
+      ],
+      "answer": "Shade counties by cases per 100,000 residents.",
+      "explain": "Cases per 100,000 compare the prevalence of reported cases across different population sizes. Dot density helps show where cases cluster but does not normalize for the population at risk.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-1.2-2",
+      "unit": 1,
+      "topic": "1.2",
+      "prompt": "A city uses a fitness app’s GPS traces to choose where to put sidewalks. What is the strongest reason to also collect pedestrian counts near schools and bus stops?",
+      "choices": [
+        "GPS traces measure absolute location, while pedestrian counts measure relative location.",
+        "GPS traces generalize neighborhood travel to national trends.",
+        "Fitness-app users may avoid routes that children and transit riders need every day.",
+        "Pedestrian counts reveal which routes have the shortest walking distance."
+      ],
+      "answer": "Fitness-app users may avoid routes that children and transit riders need every day.",
+      "explain": "The traces represent app users and the routes they choose. Observations at schools and transit stops can capture people and trips missing from that sample.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-1.3-3",
+      "unit": 1,
+      "topic": "1.3",
+      "prompt": "A planner can fund an evacuation shuttle in one neighborhood. The goal is to serve the most households exposed to flooding that lack a vehicle. Which site fits the goal?",
+      "choices": [
+        "P, because it has the highest percentage of exposed households without a vehicle.",
+        "Q, because it has the largest number of exposed households.",
+        "R, because it has the most exposed households without a vehicle.",
+        "P and Q, because their numbers of exposed households without a vehicle are equal."
+      ],
+      "answer": "R, because it has the most exposed households without a vehicle.",
+      "explain": "Multiply households in the flood zone by the share without a vehicle. P has 90, Q has 100, and R has 120. The largest percentage and the largest total each point to a different place.",
+      "stimulus": "<p>Hypothetical neighborhoods. Households in flood zone and the share of those households without a vehicle.</p><ul><li>P: 300 households, 30%</li><li>Q: 1,000 households, 10%</li><li>R: 600 households, 20%</li></ul>",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-1.4-4",
+      "unit": 1,
+      "topic": "1.4",
+      "prompt": "After a ferry arrives, an island clinic farther from the mainland attracts more mainland patients than a closer island clinic. Which observation best explains the pattern?",
+      "choices": [
+        "The farther clinic has a higher elevation and a larger lot.",
+        "Travel to the farther clinic takes less time because the ferry is direct.",
+        "The closer island has a larger share of older residents.",
+        "The closer clinic sits at a higher latitude."
+      ],
+      "answer": "Travel to the farther clinic takes less time because the ferry is direct.",
+      "explain": "A direct ferry improves the farther clinic’s relative accessibility. The shorter trip in time can matter more to patients than the shorter straight-line distance.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-1.6-5",
+      "unit": 1,
+      "topic": "1.6",
+      "prompt": "A state’s forest cover remained at 41% across two surveys. Which statement is supported when the data are compared at the regional scale?",
+      "choices": [
+        "Forest cover was stable across both regions.",
+        "The coast gained more hectares of forest than the interior lost.",
+        "Forest cover rose by the same proportion in both regions.",
+        "The statewide figure masks a coastal decline and an inland increase."
+      ],
+      "answer": "The statewide figure masks a coastal decline and an inland increase.",
+      "explain": "The coast fell from 50% to 44% while the interior rose from 32% to 38%. The state average hides opposing trends. The percentages supplied do not independently establish the area of forest in hectares.",
+      "stimulus": "<p>Hypothetical forest cover, first survey → second survey. Coast: 50% → 44%. Interior: 32% → 38%. State: 41% → 41%.</p>",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-1.7-6",
+      "unit": 1,
+      "topic": "1.7",
+      "prompt": "A hospital system draws a region from ZIP codes that send most patients to the same medical center. A tourism agency draws a region from surveys asking people where the “North Country” begins. Why might the boundaries differ?",
+      "choices": [
+        "The hospital follows a network of service flows, while the tourism survey records residents’ perceptions.",
+        "The hospital groups ZIP codes by a shared natural feature, while the survey tracks flows to a node.",
+        "The hospital traces a political boundary, while the tourism agency maps equal population units.",
+        "The hospital maps a perceptual region, while the tourism agency defines a formal region using elevation."
+      ],
+      "answer": "The hospital follows a network of service flows, while the tourism survey records residents’ perceptions.",
+      "explain": "Patient flows organize a functional region around a hospital. The tourism region comes from people’s ideas about a place, so its limits can vary from person to person.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    }
+  ],
+  "2": [
+    {
+      "id": "ur-extension-2.1-1",
+      "unit": 2,
+      "topic": "2.1",
+      "prompt": "Two valleys have equal populations and equal land area. Valley K has less arable land and the same number of farmers as Valley L. Which comparison follows?",
+      "choices": [
+        "K has lower physiological density and equal agricultural density.",
+        "K has higher arithmetic density and lower agricultural density.",
+        "K has higher physiological and agricultural densities, with equal arithmetic density.",
+        "K has higher agricultural density and equal physiological density."
+      ],
+      "answer": "K has higher physiological and agricultural densities, with equal arithmetic density.",
+      "explain": "The arable-land denominator is smaller in K for both physiological density (people) and agricultural density (farmers). Arithmetic density uses total land area, which is equal.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-2.4-2",
+      "unit": 2,
+      "topic": "2.4",
+      "prompt": "Which region has the faster overall annual population growth, assuming the rates are accurate?",
+      "choices": [
+        "Region A, because its natural increase is larger.",
+        "Region B, because immigration offsets its smaller natural increase.",
+        "Region A, because outmigration adds to its natural increase.",
+        "The regions grow at the same rate because they have equal death rates."
+      ],
+      "answer": "Region B, because immigration offsets its smaller natural increase.",
+      "explain": "A grows by 19 − 9 − 8 = 2 per 1,000. B grows by 15 − 9 + 4 = 10 per 1,000. The birth and death difference measures natural increase, so include net migration for total growth.",
+      "stimulus": "<p>Hypothetical annual rates per 1,000 people. A: 19 births, 9 deaths, −8 net migrants. B: 15 births, 9 deaths, +4 net migrants.</p>",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-2.5-3",
+      "unit": 2,
+      "topic": "2.5",
+      "prompt": "A country’s birth rate has been falling for two decades while its death rate has stayed low. Its total population is still rising, with negligible migration. Which interpretation fits?",
+      "choices": [
+        "The country resembles Stage 2 because any rise in population requires a stable high birth rate.",
+        "The country resembles Stage 4 because a low death rate implies a low birth rate.",
+        "The country resembles Stage 5 because falling birth rates imply natural decrease.",
+        "The country resembles Stage 3 because births can continue to exceed deaths as the gap narrows."
+      ],
+      "answer": "The country resembles Stage 3 because births can continue to exceed deaths as the gap narrows.",
+      "explain": "In Stage 3, the birth rate falls toward an already low death rate. A shrinking positive gap means slower growth. The population can still rise until births no longer exceed deaths.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-2.7-4",
+      "unit": 2,
+      "topic": "2.7",
+      "prompt": "A city plans to address a shortage of working-age residents within three years. Which policy best matches that time frame?",
+      "choices": [
+        "Recruit adults from elsewhere and recognize their occupational credentials.",
+        "Provide a birth grant and expand primary schools.",
+        "Raise the retirement age for workers who have already left the labor force.",
+        "Offer relocation support primarily to retirees from nearby cities."
+      ],
+      "answer": "Recruit adults from elsewhere and recognize their occupational credentials.",
+      "explain": "In-migration of working-age adults can expand the local working-age population quickly. Birth incentives affect the size of the workforce years later, and recruiting retirees would mainly increase older age groups.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-2.11-5",
+      "unit": 2,
+      "topic": "2.11",
+      "prompt": "After a flood, residents first move to another city inside their country. Some later enter a neighboring country because flooding made it unsafe to return. Which classification is supported for the first move?",
+      "choices": [
+        "Voluntary internal migration because residents stayed in their country.",
+        "International forced migration because some later crossed a border.",
+        "Internal forced displacement because the flood compelled movement within the country.",
+        "International labor migration because the destination was a city."
+      ],
+      "answer": "Internal forced displacement because the flood compelled movement within the country.",
+      "explain": "The first move was compelled by a hazard and remained inside national borders. A later border crossing changes the geographic scale of that later move.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-2.12-6",
+      "unit": 2,
+      "topic": "2.12",
+      "prompt": "A town receives remittances from workers overseas. Researchers argue the transfers are changing the town’s economy. Which finding best supports that claim?",
+      "choices": [
+        "The overseas employers report growing demand for temporary labor.",
+        "Recipient households hire local builders using transfers that arrive before construction starts.",
+        "Households without migrants report the same building activity years before transfers began.",
+        "New migrants report stronger ties to relatives already living abroad."
+      ],
+      "answer": "Recipient households hire local builders using transfers that arrive before construction starts.",
+      "explain": "Spending the transfers on local construction links earnings abroad to jobs and demand in the origin. The other findings concern destination demand or migration networks, or fail to establish a link to remittances.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    }
+  ],
+  "3": [
+    {
+      "id": "ur-extension-3.2-1",
+      "unit": 3,
+      "topic": "3.2",
+      "prompt": "Two port streets retain old warehouse facades. One has become a standardized shopping strip; the other now contains signs in several languages and immigrant-run businesses. Which observation best supports sequent occupance in the second street?",
+      "choices": [
+        "New stores sell the same brands found in shopping districts elsewhere.",
+        "Building codes restrict all new storefront signs to one material.",
+        "Old warehouse structures coexist with new cultural markers from recent arrivals.",
+        "Both streets attracted maritime trade during the same period."
+      ],
+      "answer": "Old warehouse structures coexist with new cultural markers from recent arrivals.",
+      "explain": "Sequent occupance is visible when successive groups or periods leave layers in the same landscape. The older trade buildings and newer cultural markers provide evidence from two periods.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-3.4-2",
+      "unit": 3,
+      "topic": "3.4",
+      "prompt": "A dance first appears outside its hearth in the country’s largest media cities. Months later, it spreads from those cities to neighboring towns through local competitions. Which sequence fits?",
+      "choices": [
+        "Hierarchical diffusion followed by contagious diffusion.",
+        "Contagious diffusion followed by hierarchical diffusion.",
+        "Stimulus diffusion followed by relocation diffusion.",
+        "Relocation diffusion followed by stimulus diffusion."
+      ],
+      "answer": "Hierarchical diffusion followed by contagious diffusion.",
+      "explain": "The first wave jumps to influential media centers. The second moves outward through contact among nearby communities. There is no evidence of migration or a changed version of the dance.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-3.5-3",
+      "unit": 3,
+      "topic": "3.5",
+      "prompt": "A language once common along a trade route is now spoken mostly in isolated towns. Which evidence best supports the argument that a change in connectivity caused this pattern?",
+      "choices": [
+        "All communities on the former route still teach the language in school.",
+        "Speakers settled in isolated towns before the trade route existed.",
+        "The language declined equally in towns connected to the new route and towns bypassed by it.",
+        "After a new highway bypassed the towns, business shifted to highway hubs where another language dominated."
+      ],
+      "answer": "After a new highway bypassed the towns, business shifted to highway hubs where another language dominated.",
+      "explain": "The new route changed which places interacted and which language was useful in trade. The timing and contrast between bypassed towns and connected hubs support the connectivity explanation.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-3.6-4",
+      "unit": 3,
+      "topic": "3.6",
+      "prompt": "Which conclusion best uses both observations about the food trend?",
+      "choices": [
+        "Proximity to the first store explains the order of adoption.",
+        "Online networks allowed distant cities to adopt before nearby cities.",
+        "Migration of food vendors is established as the main cause.",
+        "Local adaptation explains why the original recipe spread unchanged."
+      ],
+      "answer": "Online networks allowed distant cities to adopt before nearby cities.",
+      "explain": "Adoption appeared in a distant city sooner than in a nearby city, and the distant vendors report learning from the online video. This is evidence that communication networks can reduce the effect of distance.",
+      "stimulus": "<p>Hypothetical observations: Vendors 800 km away sold the dish within one week and reported seeing it online. Vendors 30 km away began selling it two months later.</p>",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-3.7-5",
+      "unit": 3,
+      "topic": "3.7",
+      "prompt": "Which pattern best shows a national lingua franca expanding while local languages stay in use?",
+      "choices": [
+        "More pupils study the national language, and fewer families speak local languages at home each year.",
+        "Monolingual speakers are relocating from rural villages to the same capital neighborhood.",
+        "Cross-region merchants increasingly use the national language while household use of local languages stays stable.",
+        "Merchants rely increasingly on translation because fewer people share a common language."
+      ],
+      "answer": "Cross-region merchants increasingly use the national language while household use of local languages stays stable.",
+      "explain": "The national language helps people with different first languages communicate in trade. Stable home use shows that local languages continue to serve a different context.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-3.8-6",
+      "unit": 3,
+      "topic": "3.8",
+      "prompt": "A community adds local harvest symbols to a religious festival introduced through migration. Many participants retain both traditions. Which additional finding best supports syncretism?",
+      "choices": [
+        "The symbols become part of the ceremony within the introduced religion.",
+        "The harvest celebration remains separate and takes place on a different day.",
+        "The imported ceremony replaces the local harvest celebration.",
+        "The imported festival is held privately by newcomers without local participation."
+      ],
+      "answer": "The symbols become part of the ceremony within the introduced religion.",
+      "explain": "Syncretism involves blending elements into a shared practice. Keeping the traditions in separate ceremonies would show coexistence rather than blending.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    }
+  ],
+  "4": [
+    {
+      "id": "ur-extension-4.5-1",
+      "unit": 4,
+      "topic": "4.5",
+      "prompt": "For decades, a river marked the border between two countries. A treaty later fixes the border in place even when the river changes course. Which evidence would best show the treaty reduced territorial uncertainty?",
+      "choices": [
+        "The river now carries more cargo through both countries.",
+        "New settlements cluster on both banks of the river.",
+        "A bridge cuts travel time between the capitals.",
+        "The two countries issue permits using the same fixed boundary coordinates after the river shifts."
+      ],
+      "answer": "The two countries issue permits using the same fixed boundary coordinates after the river shifts.",
+      "explain": "Using the same fixed coordinates after the river moves shows that authorities agree where jurisdiction starts and ends. More trade or settlement does not reveal how they resolve the boundary.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-4.4-2",
+      "unit": 4,
+      "topic": "4.4",
+      "prompt": "A colonial administration drew a straight boundary across several self-governing communities, then built checkpoints that cut local trade routes. Which interpretation connects origin and effect?",
+      "choices": [
+        "It is a superimposed boundary that disrupted preexisting regional networks.",
+        "It is an antecedent boundary that formed before a cultural landscape developed.",
+        "It is a relic boundary because checkpoints no longer control trade.",
+        "It is a consequent boundary designed to match existing community territory."
+      ],
+      "answer": "It is a superimposed boundary that disrupted preexisting regional networks.",
+      "explain": "The boundary was imposed across established communities. Checkpoints later divided trade networks already in place, showing how external border decisions can alter local interaction.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-4.6-3",
+      "unit": 4,
+      "topic": "4.6",
+      "prompt": "What is the strongest evidence that the new map cracked Party M’s voters?",
+      "choices": [
+        "The district count declined from four to three after the census.",
+        "Party M retained a safe seat by gaining voters in one district.",
+        "Party M went from one district majority to none as its former stronghold was split.",
+        "Party M won fewer votes overall under the new map."
+      ],
+      "answer": "Party M went from one district majority to none as its former stronghold was split.",
+      "explain": "One 62% district had a Party M majority. The new districts each have less than 50%, and splitting the former stronghold is consistent with cracking. Neither turnout nor the number of seats changed in this model.",
+      "stimulus": "<p>Hypothetical model, unchanged voters and equal turnout. Old Party M shares: 62%, 34%, 34%, 30%. New shares: 42%, 41%, 40%, 37%. The former 62% district was split across three districts.</p>",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-4.7-4",
+      "unit": 4,
+      "topic": "4.7",
+      "prompt": "A national constitution guarantees provinces control over education. A court strikes down a national law that would transfer this power to the central government. Which evidence would best distinguish federalism from delegated local administration?",
+      "choices": [
+        "The provinces use different school calendars.",
+        "The court requires a constitutional change before centralizing the authority.",
+        "Provincial offices implement curricula written by the national ministry.",
+        "The national government uses regional officers to inspect local schools."
+      ],
+      "answer": "The court requires a constitutional change before centralizing the authority.",
+      "explain": "A protected constitutional division of power distinguishes federalism from delegation, which the central government can normally withdraw. Regional differences alone cannot identify the system.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-4.8-5",
+      "unit": 4,
+      "topic": "4.8",
+      "prompt": "A language-minority region gains its own education and transport authority. The national government still signs treaties and controls defense. What would best show a shift from devolution to independence?",
+      "choices": [
+        "Regional voters elect a new assembly for the first time.",
+        "Regional schools teach the minority language alongside the national one.",
+        "The regional assembly receives permission to set road tolls.",
+        "The region assumes sovereign authority over foreign relations and is recognized as a separate state."
+      ],
+      "answer": "The region assumes sovereign authority over foreign relations and is recognized as a separate state.",
+      "explain": "Devolution transfers some authority inside an existing state. Sovereign foreign relations and recognition as a separate state indicate independence.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    },
+    {
+      "id": "ur-extension-4.9-6",
+      "unit": 4,
+      "topic": "4.9",
+      "prompt": "Neighboring countries adopt a joint visa policy and let a regional court strike down national rules that violate it. What distinguishes this arrangement from a routine trade agreement?",
+      "choices": [
+        "Members delegate some decision-making authority to institutions above the national level.",
+        "Members shift administrative duties to elected provinces.",
+        "The agreement transfers border communities into a different sovereign state.",
+        "The countries redraw districts to make their populations more equal."
+      ],
+      "answer": "Members delegate some decision-making authority to institutions above the national level.",
+      "explain": "A regional court that can overrule national rules exercises power above individual member states. That shared authority is the strongest evidence of supranational governance.",
+      "stimulus": "",
+      "difficulty": 3,
+      "quality": "unit-extension"
+    }
+  ]
+}
