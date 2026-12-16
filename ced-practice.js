@@ -67,27 +67,99 @@
 // These raise the floor of AP practice without creating a separate product or mode.
 (function(){
   if(window.__unifiedApBankV1)return;window.__unifiedApBankV1=true;
-  const q=(id,unit,topic,prompt,choices,answer,explain,skill='application')=>({id,unit,topic,prompt,choices,answer,explain,skill,difficulty:3,quality:'unified-v1'});
+  const q=(id,unit,topic,prompt,choices,answer,explain,skill='application',stimulus)=>({id,unit,topic,prompt,choices,answer:Number.isInteger(answer)?choices[answer]:answer,explain,skill,stimulus,difficulty:3,quality:'unified-v1'});
   window.APHG_UNIFIED_AP_BANK=[
-    q('uq1-1',1,'1.2','A county maps emergency calls, road access, and the locations of fire stations. Which additional step would best turn the mapped information into geographic analysis?',['Compare response times with distance and road connectivity','List the coordinates of every station without comparison','Replace the map with a written list of station names','Assume the nearest station always responds fastest'],'Compare response times with distance and road connectivity','Geographic analysis investigates relationships among spatial layers; coordinates or proximity alone do not explain actual accessibility.'),
-    q('uq1-2',1,'1.4','A port has a sheltered natural harbor, but its growth accelerated only after rail lines connected it to inland farms and factories. Which interpretation is strongest?',['The harbor describes site, while the rail connections improved situation','The harbor describes situation, while the rail lines changed absolute location','Both features describe only site because they are physical','Both features describe only situation because they affect trade'],'The harbor describes site, while the rail connections improved situation','Site refers to characteristics of the place itself; situation refers to its connections and relative location.'),
-    q('uq1-3',1,'1.7','Residents disagree about where the Pacific Northwest ends, while a transit agency publishes a fixed service boundary around Seattle. Which comparison is correct?',['The Pacific Northwest is perceptual; the transit service area is functional','Both are formal because both can be drawn on maps','The Pacific Northwest is functional; the transit service area is perceptual','Both are perceptual because boundaries always depend on opinion'],'The Pacific Northwest is perceptual; the transit service area is functional','Perceptual regions reflect shared ideas and fuzzy boundaries, while functional regions are organized by flows to a node or service.'),
+    q('uq1-1',1,'1.2','A county wants to identify where residents lack access to emergency care. Which data combination would best distinguish poor access from low demand?',[
+      'Road-network travel times to hospitals and population by census tract',
+      'Straight-line distances to hospitals and patient visits by hospital',
+      'Ambulance dispatch totals and emergency calls by census tract',
+      'Hospital capacity and population totals by county'
+    ],0,'Travel times capture barriers such as river crossings, and tract populations show where people live even when few seek care. Dispatch totals primarily show observed use, which may be low where access is poor.'),
 
-    q('uq2-1',2,'2.3','Country A has a broad-based population pyramid, while Country B has a narrow base and a large population over age 65. Which policy difference is most likely?',['Country A prioritizes schools and entry-level jobs; Country B prioritizes pensions and elder care','Country A reduces maternity care; Country B rapidly expands elementary schools','Both countries face identical dependency pressures','Country B adopts policies designed only to increase rural-to-urban migration'],'Country A prioritizes schools and entry-level jobs; Country B prioritizes pensions and elder care','Age structure affects the type of dependency and therefore the services and labor policies governments are likely to prioritize.'),
-    q('uq2-2',2,'2.10','A worker intends to migrate to a distant capital but accepts a job in a growing regional city along the route. Which combination best explains the change?',['An intervening opportunity altered the intended destination','An intervening obstacle forced international displacement','Chain migration eliminated the original pull factor','Distance decay made the regional city a cultural hearth'],'An intervening opportunity altered the intended destination','A satisfactory opportunity encountered before the planned destination can redirect voluntary migration.'),
-    q('uq2-3',2,'2.8','Two countries have similar income levels, but the country with higher female secondary-school completion has a later average age at marriage and lower fertility. Which explanation is best supported?',['Education can expand opportunities and delay family formation','Income alone determines fertility in every country','Schooling directly raises the crude death rate','Later marriage eliminates population momentum immediately'],'Education can expand opportunities and delay family formation','Education and employment opportunities often increase autonomy and delay childbearing, contributing to lower fertility.'),
+    q('uq1-2',1,'1.4','Two ports have equally deep harbors and similar docks. After a new rail bridge opens, inland factories shift shipments from Port A to Port B, while local fishing traffic stays steady. Which explanation best accounts for the different responses?',[
+      'Port B’s situation improved for producers by lowering the cost of reaching overseas markets.',
+      'Port B’s site improved for producers because the harbor could now handle larger ships.',
+      'Port A’s situation improved for producers as lower shipping volumes freed dock capacity.',
+      'Port A’s site became less favorable for producers because its waterfront use shifted toward fishing.'
+    ],0,'The rail link changes Port B’s connection to factories, which is part of its situation. Harbor depth and docks describe site. The shift in factory cargo alongside steady local fishing points to a change in inland access.'),
 
-    q('uq3-1',3,'3.4','A music style begins in Lagos, spreads when performers move abroad, and is later modified with local languages in several destination cities. Which sequence best describes the diffusion?',['Relocation diffusion followed by stimulus diffusion','Contagious diffusion followed by assimilation','Hierarchical diffusion followed by cultural extinction','Stimulus diffusion followed by forced migration'],'Relocation diffusion followed by stimulus diffusion','The performers carry the trait through migration, and destination communities then adapt its form while retaining the underlying idea.'),
-    q('uq3-2',3,'3.2','A neighborhood contains Indigenous place names, a colonial street grid, and religious buildings established by later immigrant communities. Which concept best explains the landscape?',['Sequent occupance','Placelessness','Environmental determinism','Reverse hierarchical diffusion'],'Sequent occupance','Successive groups leave cultural layers that remain visible in the same landscape, revealing the history of settlement and cultural change.'),
-    q('uq3-3',3,'3.7','A multilingual state requires one language in national schools but permits regional languages in local government. Which outcome is most plausible?',['The national language may promote unity while regional protections reduce centrifugal pressure','The policy will automatically eliminate ethnic identity','Regional languages will become universalizing religions','The policy changes the state from federal to unitary by definition'],'The national language may promote unity while regional protections reduce centrifugal pressure','Language policy can operate as both a centripetal force and a source of conflict, depending on how minority identities are treated.'),
+    q('uq1-3',1,'1.6','How does district-level analysis qualify a report of high countywide ridership?',[
+      'Trips per resident are about six times higher in the central district than in the outskirts.',
+      'Trips per resident are about four times higher in the central district than in the outskirts.',
+      'Trips per resident are 50% higher in the central district than in the outskirts.',
+      'Trips per resident are similar because each district carries a share of the trips.'
+    ],0,'Divide trip share by population share: 80/40 = 2 and 20/60 = 1/3. The central rate is six times higher. Comparing trip totals alone gives a factor of four.','data',
+    '<blockquote>In a hypothetical county, the central district accounts for 80% of trips and 40% of residents. The outskirts account for 20% of trips and 60% of residents.</blockquote>'),
 
-    q('uq4-1',4,'4.10','A colonial boundary divided one ethnic group between two states. Decades later, leaders in one state claim adjacent territory because members of that group live there. Which concept best describes the claim?',['Irredentism','Reapportionment','Supranationalism','Gerrymandering'],'Irredentism','Irredentism is a territorial claim based on shared ethnicity or historical ties across an existing boundary.'),
-    q('uq4-2',4,'4.6','After redistricting, most supporters of one party are concentrated in a few districts they win overwhelmingly, while the opposing party wins many districts narrowly. Which process is most evident?',['Packing','Reapportionment','Devolution','Annexation'],'Packing','Packing concentrates a voting group into a small number of districts, reducing its influence elsewhere.'),
-    q('uq4-3',4,'4.8','A culturally distinct region gains authority over education and taxation but remains part of the same sovereign state. Which interpretation is most accurate?',['Devolution occurred without secession','The region became a stateless nation only after gaining authority','Supranationalism replaced the national government','The boundary became antecedent'],'Devolution occurred without secession','Devolution transfers power to a regional government; it does not necessarily produce independence.'),
+    q('uq2-1',2,'2.3','Assuming similar retirement ages and little migration, which planning decision best follows from the age profiles?',[
+      'Plan for more people per resident reaching retirement age in East.',
+      'Plan for more people per resident reaching retirement age in West.',
+      'Plan for more people per resident reaching working age in East.',
+      'Plan for similar numbers reaching retirement age because life expectancy is equal.'
+    ],0,'East has a larger share aged 55–64 and a smaller share aged 10–19. Equal life expectancy does not make the cohorts equal. The age profile supports planning for more people reaching retirement age per resident.','data',
+    '<blockquote>Two hypothetical countries have equal populations and life expectancy. East: 22% are ages 55–64 and 9% are ages 10–19. West: 10% are ages 55–64 and 20% are ages 10–19.</blockquote>'),
+
+    q('uq2-2',2,'2.10','Seasonal workers from a rural valley once traveled to the coast for work. After a packing plant opens in a town along the route, many stop there. Which finding best distinguishes an intervening opportunity from a weakening pull factor at the coast?',[
+      'Coastal jobs remain available at the same wages, and the plant offers earlier start dates.',
+      'Coastal employers shorten contracts, and workers accepting town jobs cite those cuts.',
+      'Coastal rents rise, and both coastal and town employers report stable vacancies.',
+      'Coastal employers reduce hiring, and inland workers report fewer referrals to coastal jobs.'
+    ],0,'The plant offers an alternative along the route while existing coastal job conditions stay stable. Shorter contracts, fewer vacancies, and higher housing costs would each weaken the appeal of the original destination.'),
+
+    q('uq2-3',2,'2.8','Two provinces introduced free secondary schooling for girls in different years. Which finding would most strongly support delayed family formation as a mechanism linking schooling to lower fertility?',[
+      'In each province, girls affected by the policy stayed in school longer and began having children later than slightly older peers.',
+      'In each province, fertility began falling before the policy and school completion rose after it.',
+      'The provinces with the highest school completion have younger populations than the national population.',
+      'Following the policy, women report wanting fewer children, although the age at first birth stays stable.'
+    ],0,'The cohort comparison links policy exposure to more schooling and later first births in both locations. Changing family-size preferences may also lower fertility, but stable first-birth timing does not support the specific delay mechanism.'),
+
+    q('uq3-1',3,'3.4','A weaving technique first appears abroad in shops owned by migrants from its hearth. Years later, local workshops use the same method to make products with new materials and designs. Which sequence best explains the spread?',[
+      'Relocation diffusion introduces the technique, followed by stimulus diffusion as workshops adapt it.',
+      'Hierarchical diffusion introduces the technique, followed by contagious diffusion as workshops copy it.',
+      'Stimulus diffusion introduces the technique, followed by relocation diffusion as workshops export goods.',
+      'Contagious diffusion introduces the technique, followed by hierarchical diffusion as workshops expand output.'
+    ],0,'The first users in the destination carry knowledge there through migration. Later makers retain the underlying method while changing how it is used. Growth in output tells us little about the path of adoption.'),
+
+    q('uq3-2',3,'3.2','Which interpretation is best supported by the field notes?',[
+      'Successive communities reshaped the same street while leaving features from earlier periods visible.',
+      'A recent redevelopment reproduced older features to create a uniform image for visitors.',
+      'The language on public signs has gradually displaced other cultural features from the street.',
+      'Religious buildings and trade activity have shifted from the old street to a new commercial center.'
+    ],0,'The surviving street layout, reused buildings, and newer religious and linguistic markers provide evidence of sequent occupance. Field observations can support that interpretation without establishing which groups dominate the population.','source',
+    '<blockquote>Hypothetical field notes: The street follows an eighteenth-century market plan. Former warehouses from its port era now contain shops with signs in languages used by recent arrivals. A former chapel on the same block is now a Sikh gurdwara.</blockquote>'),
+
+    q('uq3-3',3,'3.7','A multilingual trading region uses one shared language for contracts. Which observation would best support the claim that it functions as a lingua franca while local language practices continue?',[
+      'Traders who speak different first languages use it across ports but use other languages with family.',
+      'The shared language becomes the main home language for children in most trading towns.',
+      'Merchants from a single language community move to several ports and trade mainly with one another.',
+      'Ports publish contracts in several local languages and use interpreters for cross-port negotiations.'
+    ],0,'A lingua franca enables communication among people with different first languages. Home use of other languages indicates that adopting a shared commercial language does not require language replacement.'),
+
+    q('uq4-1',4,'4.10','A border community shares a language with residents of a neighboring state. Which development would most directly turn the cross-border identity into a dispute over sovereignty?',[
+      'The neighboring government claims the community’s territory, citing its cultural ties.',
+      'Border residents elect a party that seeks more control over local schools.',
+      'Both governments agree to fund bilingual schools on their sides of the border.',
+      'The community’s elected council joins a cross-border business association.'
+    ],0,'The territorial claim contests which state governs the area, an example of irredentism. A campaign for local authority can create internal pressure without transferring the territory to another state.'),
+
+    q('uq4-2',4,'4.6','Both district plans use the same voters. Which comparison best explains how the new plan changes the translation of votes into seats?',[
+      'Packing turns an even split of seats into one seat for Party A despite its unchanged vote share.',
+      'Cracking turns an even split of seats into one seat for Party A by spreading its strongest district across the map.',
+      'Packing increases Party A’s seat share because its safest district becomes more competitive.',
+      'Reapportionment reduces Party A’s seat share by changing the total number of districts.'
+    ],0,'Party A exceeds 50% in two old districts and one new district. Its support becomes concentrated in the district where it wins with 82%. With equal turnout, its overall vote share remains 50%, and the number of seats stays four.','data',
+    '<blockquote>Hypothetical plans, with equal turnout across four districts. Party A vote shares by district: old plan 56%, 54%, 46%, 44%. New plan 82%, 42%, 40%, 36%.</blockquote>'),
+
+    q('uq4-3',4,'4.8','A national government transfers education policy to an elected assembly in a language-minority region but retains defense and foreign affairs. Which later result would best show that the transfer addressed a cause of separatism?',[
+      'More residents support remaining in the state after the assembly expands regional-language education.',
+      'More residents support remaining after a national court restores central oversight of the assembly.',
+      'Support for separation rises after neighboring districts adopt the region’s school curriculum.',
+      'Support for separation falls after a national trade agreement creates jobs throughout the country.'
+    ],0,'The assembly uses its devolved power to address a language grievance, and support for remaining rises. A countrywide change in employment could also affect separatist views but gives weaker evidence that the transfer itself mattered.'),
 
     q('uq5-1',5,'5.8','Refrigerated trucks and improved highways allow dairy farms to locate farther from a city than the original Von Thünen model predicts. What does this example demonstrate?',['Technology can reduce the friction of distance and alter agricultural land-use patterns','Perishability no longer influences agricultural location anywhere','The city has changed from a market to a cultural hearth','Transportation improvements always make land near the city cheaper'],'Technology can reduce the friction of distance and alter agricultural land-use patterns','The model emphasizes transport costs and perishability; technologies that reduce those constraints can expand the viable production zone.'),
     q('uq5-2',5,'5.6','Farm A uses large amounts of labor and irrigation on a small plot, while Farm B grazes cattle across thousands of hectares with few workers per hectare. Which comparison is correct?',['Farm A is intensive; Farm B is extensive','Farm A is subsistence; Farm B is necessarily commercial','Farm A is extensive; Farm B is intensive','Both are intensive because both modify the environment'],'Farm A is intensive; Farm B is extensive','Intensive agriculture uses high inputs per unit of land, whereas extensive agriculture uses larger areas with lower inputs per unit.'),
-    q('uq5-3',5,'5.10','A region increases crop yields through high-yield seeds, irrigation, fertilizer, and pesticides, but groundwater levels fall and chemical runoff rises. Which conclusion is best supported?',['Productivity gains can create environmental tradeoffs','Higher yields prove the farming system is sustainable','Irrigation eliminates carrying-capacity limits','The changes represent only the First Agricultural Revolution'],'Productivity gains can create environmental tradeoffs','Green Revolution technologies can raise output while also increasing water use, pollution, and dependence on purchased inputs.'),
+    q('uq5-3',5,'5.10','After upland farms clear vegetation, a downstream reservoir fills faster with sediment. Which measure most directly addresses the source?',['Plant strips of vegetation across slopes','Deepen the reservoir','Shift irrigation to nighttime','Build a fish passage at the dam'],0,'Vegetation slows runoff and holds topsoil in place, reducing erosion upstream. Deepening the reservoir adds storage but leaves the source of sediment unchanged.'),
 
     q('uq6-1',6,'6.10','A metropolitan area gains residents while the central city’s share of the regional population declines and development spreads beyond the urban edge. Which process best explains the pattern?',['Suburbanization','Urbanization without suburban growth','Counterurbanization to remote rural areas only','Gentrification of the central business district'],'Suburbanization','Population and development are shifting outward within the metropolitan region, reducing the central city’s relative share.'),
     q('uq6-2',6,'6.5','A city’s high-income housing expands outward along a rail corridor rather than forming a complete ring around the CBD. Which model best represents this pattern?',['Sector model','Concentric-zone model','Rank-size rule','Central place theory'],'Sector model','The sector model shows land uses extending outward in wedges, often along transportation routes.'),
