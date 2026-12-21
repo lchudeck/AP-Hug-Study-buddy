@@ -45,13 +45,13 @@
       ]
     },
     {
-      id:'von-thunen-rings',unit:5,topic:'5.6',title:'Agricultural Land-Use Stimulus Set',
+      id:'von-thunen-rings',unit:5,topic:'5.8',title:'Agricultural Land-Use Stimulus Set',
       stimulus:`<svg viewBox="0 0 520 300" class="vp-svg" role="img" aria-label="Von Thunen model with concentric agricultural land-use rings around a market"><circle cx="260" cy="150" r="120" class="vp-a"/><circle cx="260" cy="150" r="92" class="vp-b"/><circle cx="260" cy="150" r="64" class="vp-c"/><circle cx="260" cy="150" r="30" class="vp-d"/><text x="235" y="155">Market</text><text x="260" y="290" text-anchor="middle">Distance from market increases →</text></svg>`,
       questions:[
-        ['Which model is represented?',['Von Thünen model','Rostow model','Sector model','Central place theory'],'Von Thünen model','The model organizes agricultural land uses in rings around a market.','5.6'],
-        ['Why are dairy and market gardening generally closest to the market?',['They are perishable and costly to transport','They require the cheapest land','They are always extensive farming','They do not require labor'],'They are perishable and costly to transport','Perishability and transport costs make proximity to market more valuable.','5.6'],
-        ['Which factor would most weaken the ring pattern?',['Major highways and refrigeration','Higher transportation costs','A single central market','Uniform physical terrain'],'Major highways and refrigeration','Modern transport and preservation reduce the importance of simple distance from market.','5.6'],
-        ['Which term best describes large-scale business involvement in food production and distribution?',['Agribusiness','Pastoral nomadism','Subsistence agriculture','Shifting cultivation'],'Agribusiness','Agribusiness integrates commercial farming with processing, distribution, and sales.','5.8']
+        ['Which model is represented?',['Von Thünen model','Rostow model','Sector model','Central place theory'],'Von Thünen model','The model organizes agricultural land uses in rings around a market.','5.8'],
+        ['Why are dairy and market gardening generally closest to the market?',['They are perishable and costly to transport','They require the cheapest land','They are always extensive farming','They do not require labor'],'They are perishable and costly to transport','Perishability and transport costs make proximity to market more valuable.','5.8'],
+        ['Which factor would most weaken the ring pattern?',['Major highways and refrigeration','Higher transportation costs','A single central market','Uniform physical terrain'],'Major highways and refrigeration','Modern transport and preservation reduce the importance of simple distance from market.','5.8'],
+        ['How does the ring diagram represent transport in different directions?',['Equal distance implies equal transport cost','Travel is cheaper east of the market','Freight costs change at political borders','A river makes trips from the north faster'],'Equal distance implies equal transport cost','Circular rings assume no direction has a transport advantage. A fast road or river could stretch a ring in that direction.','5.8']
       ]
     },
     {
