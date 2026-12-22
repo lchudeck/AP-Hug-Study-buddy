@@ -49,3 +49,13 @@
   from = "/compare"
   to = "/compare-aphg-study-tools.html"
   status = 301
+
+[[headers]]
+  for = "/data/black-marble-eeb7b1668b05.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/data/census-population-c2f8ae3cdf07.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
