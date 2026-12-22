@@ -58,6 +58,14 @@ FRQ structure earns two points each for seven labeled tasks, supplied examples, 
 - Across 700 quick slots, 310 distinct IDs before and 329 after. Repeated exposures fell from 390 to 371. The important change is access to omitted topics. No same-ID repeats across adjacent draws in the final sample. For 6.11, the only item asks which policy limits outward suburban growth. A wrong answer cannot produce a genuinely different same-topic retry there. Thirty-one topics need 54 items to reach a planning floor of five. This is not a College Board requirement.
 - Each simulator form has 60 distinct MCQs, six in Unit 1 and nine in each other unit, within 8–10% and 12–17% respectively. Stimulus counts are 20, 23, 21 (33–38%). A/B/C/D keys in the snapshot were 15/17/15/13, 18/17/12/13 and 17/12/15/16. Pair overlaps are 3, 1 and 1. These checks do not validate all five skill weightings or quantitative versus qualitative balance.
 
+### A guessing shortcut worth correcting first
+
+The correct answer was **uniquely longest in 240 of 446 review items (53.8%)**. By unit the counts were 46, 44, 29, 34, 41, 15 and 31. On the simulator, choosing the longest option alone gives at least 36, 32 and 29 correct on the three 60-item forms. That is 97/180 slots (53.9%), even treating every tie as wrong. Uniform guessing among four choices has an expected 25% success rate. This is a mechanical strategy on the snapshot, not a student result. The comparison counts characters in each stored choice, before answer labels. Shuffling cannot remove this cue.
+
+Prioritize the 22 review items whose correct answer is more than twice as long as every distractor. On the GIS overlay question the key explains vulnerable residents' limited evacuation access, while alternatives promise certainty or make planning unnecessary. On the subsistence/commercial comparison the key is the sole two-sided explanation. Ask a teacher to supply competing, similarly specific geographic inferences and plausible reversals. Preserve the correct reasoning. Avoid padding answers or enforcing equal length. Recheck the longest-choice baseline and all keys after editing.
+
+All 347 flashcards have distinct within-unit normalized terms and nonempty definition and example fields. Those checks cannot establish that students can use the terms in context. Pair retrieval with a scenario such as selecting a GIS layer for a new evacuation problem.
+
 ### FRQ inventory
 
 Each Coach unit has one A–G prompt with seven individually checked parts. Visual Practice supplies three-part tasks. Multi-topic associations below describe the task as a whole. The app does not supply authoritative per-part topic tags. Do not count one integrated prompt once per topic.
@@ -117,7 +125,7 @@ Retrieval, targeted retries and mixed exams support practice. Quick rotation rem
 |High, topic access|Removed fixed-order truncation. Ten short sessions missed 2.11, 2.12, 5.11, 5.12 and 6.11. Two consecutive quick sets now cover all 68 tags across seven units.|Small, shuffles only when a deck is shorter than its topic list. Keys and storage format unchanged.|
 |Medium, diagnosis|Aligned the GII question with CED 7.3 SPS-7.C.2 across representations. Fixed an untagged deindustrialization fallback returning “world economy” instead of 7.7.|Small, targeted tests cover both labels. Existing histories unchanged.|
 |Medium, release confidence|Reproduced a stale scaffold test on #84. It now checks the guided route then selects Unit 4 for all original scaffold assertions. Unit 2 harness waits for post-load Coach and pending frames before teardown.|Test-only changes. No grading thresholds relaxed.|
-|Next, high educational benefit|Teacher review of disputed answers, 6.11 coverage and fresh simulator prompts. Create an alternate context for each of the three FRQs.|Medium authoring effort and grading risk. Deliver supplementary banks on demand.|
+|Next, high educational benefit|Teacher review of length cues, disputed answers, 6.11 coverage and fresh simulator prompts. Create an alternate context for each of the three FRQs.|Medium authoring effort and grading risk. Deliver supplementary banks on demand.|
 |Next, medium benefit|Audit 182 missing difficulty labels and tasks answerable without a stimulus. Review distractors with a teacher.|Medium effort, low implementation risk. Metadata can be checked off the startup path.|
 |Later, high evidence value|Compare delayed unseen work with initial performance in a classroom pilot. Measure time, keyboard navigation and map legibility on school devices.|Higher coordination effort. No production tracking required.|
 
