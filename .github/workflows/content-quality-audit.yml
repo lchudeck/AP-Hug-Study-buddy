@@ -42,6 +42,22 @@ jobs:
             if(String(explain||'').trim().split(/\s+/).length<5)problems.push('Expanded explanation too thin: '+prompt);
             if(!(Number(q.unit)>=1&&Number(q.unit)<=7))problems.push('Expanded question has invalid unit: '+prompt);
           }
+          // Check across banks as well as within individual exam forms.
+          const stems=new Set();
+          for(const text of [...quiz.map(q=>q[1]),...expanded.map(q=>q.prompt||q.q)]){
+            const key=String(text).trim().toLowerCase().replace(/\s+/g,' ');
+            if(stems.has(key))problems.push('Duplicate question stem: '+text);
+            stems.add(key);
+          }
+          const coach=vm.runInContext('prompts',sandbox);
+          for(let unit=1;unit<=7;unit++){
+            const parts=coach[unit-1]?.parts;
+            if(coach[unit-1]?.unit!==unit || !Array.isArray(parts) ||
+               parts.map(part=>part?.[0]).join('')!=='ABCDEFG' || parts.length!==7 ||
+               parts.some(part=>![1,2,3].every(i=>typeof part[i]==='string' && part[i].trim()))){
+              problems.push('Check Coach unit, A–G labels, tasks, prompts and rubric examples for Unit '+unit);
+            }
+          }
           if(!expanded.length)problems.push('expanded/stimulus question banks did not load');
           for(const q of quiz){
             const unit=Number(String(q[0]).match(/\d+/)?.[0]),topic=String(q.topic||sandbox.APHGTopicSkillMastery?.topicFromQuestion(q)||'');
@@ -91,3 +107,8 @@ jobs:
           console.log('Content structure passed. Core quiz counts:',Object.fromEntries(units),'Expanded/stimulus questions:',expanded.length,'Visual questions:',visualQuestions.length);
           console.log('Missed-question policy passed: exact stem excluded; Unit Review uses a different validated item from the same CED topic when available.');
           NODE
+      - name: Check unit review coverage and Coach scoring boundaries
+        run: |
+          npm install --no-save --no-package-lock jsdom@26
+          node tests/unified-question-quality-regression.cjs
+          node tests/coach-boundaries.cjs

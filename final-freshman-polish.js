@@ -56,15 +56,9 @@
     if(b){b.click();window.scrollTo({top:0,behavior:'smooth'});}
   }
 
-  function resultIsVisible(){
-    const text=(app.textContent||'').replace(/\s+/g,' ');
-    return !!app.querySelector('.score-circle,.quiz-results,.practice-results,.unit-review-results,.ai-result') || /(practice|review|quiz|session) complete|you finished|your score/i.test(text);
-  }
-
   function addPayoff(){
-    if(!resultIsVisible()||app.querySelector('.freshman-progress-payoff'))return;
     const result=app.querySelector('.score-circle,.quiz-results,.practice-results,.unit-review-results,.ai-result');
-    if(!result)return;
+    if(!result||app.querySelector('.freshman-progress-payoff'))return;
     const host=result.closest('.card')||result.parentElement;
     if(!host)return;
     const box=document.createElement('section');
@@ -140,7 +134,7 @@
 
   function loadWorldMap(){
     if(worldMapData||worldMapLoad||worldMapUnavailable)return worldMapLoad;
-    worldMapLoad=fetch('data/world-political-map-110m.json?v=20260914-authentic',{cache:'force-cache'})
+    worldMapLoad=fetch('data/world-political-map-110m.json?v=6a3370df62a2',{cache:'force-cache'})
       .then(r=>{if(!r.ok)throw new Error(`World map data ${r.status}`);return r.json();})
       .then(data=>{if(!Array.isArray(data.countries)||data.countries.length<170)throw new Error('Incomplete world map data');worldMapData=data;return data;})
       .catch(()=>{worldMapUnavailable=true;return null;});
@@ -149,7 +143,7 @@
 
   function loadAuthenticMaps(){
     if(authenticMapData||authenticMapLoad||authenticMapUnavailable)return authenticMapLoad;
-    authenticMapLoad=fetch('data/us-state-map-2020.json?v=20260914-authentic',{cache:'force-cache'})
+    authenticMapLoad=fetch('data/us-state-map-2020.json?v=33e72db031d1',{cache:'force-cache'})
       .then(r=>{if(!r.ok)throw new Error(`Map data ${r.status}`);return r.json();})
       .then(data=>{if(!Array.isArray(data.states)||data.states.length!==51)throw new Error('Incomplete map data');authenticMapData=data;return data;})
       .catch(()=>{authenticMapUnavailable=true;return null;});

@@ -12,6 +12,12 @@ class LocalResources extends ResourceLoader{
   try{
     await new Promise(r=>dom.window.addEventListener('load',r,{once:true}));
     const w=dom.window,app=w.document.getElementById('app'),quiz=w.eval('quiz');
+    // The post-load Coach request must settle before jsdom closes its loader.
+    const coach=w.document.querySelector('script[src^="frq-guided-learning.js"]');
+    if(coach&&!w.frqGuidedDraft)await new Promise((resolve,reject)=>{
+      coach.addEventListener('load',resolve,{once:true});
+      coach.addEventListener('error',reject,{once:true});
+    });
     const changed=quiz.filter(q=>q.quality==='unit2-sprint1');
     assert.equal(changed.length,12,'replace six topics’ two generated items rather than inflate the bank');
     for(const q of changed){
@@ -77,6 +83,7 @@ class LocalResources extends ResourceLoader{
       const deck=w.__unitReviewBuild(2,10,'quick');
       assert.equal(new Set(deck.map(q=>q.prompt)).size,deck.length,'short Unit 2 sessions avoid exact duplicate prompts');
     }
+    await new Promise(resolve=>w.requestAnimationFrame(()=>w.requestAnimationFrame(resolve)));
     assert.deepEqual(errors,[]);console.log('Unit 2 Sprint 1 passed: 12 replacement items, keyed shuffles, right/wrong scoring, worked lessons, source interpretation, flashcard topic and preserved progress.');
   }finally{dom.window.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

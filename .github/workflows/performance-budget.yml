@@ -28,7 +28,13 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import re
+          import gzip, hashlib, re
+
+          renderer = Path('final-freshman-polish.js').read_text(encoding='utf-8')
+          for geometry in ['data/world-political-map-110m.json', 'data/us-state-map-2020.json']:
+              version = hashlib.sha256(Path(geometry).read_bytes()).hexdigest()[:12]
+              if f'{geometry}?v={version}' not in renderer:
+                  raise SystemExit(f'Update the map URL in final-freshman-polish.js to {geometry}?v={version}')
 
           html = Path('index.html').read_text(encoding='utf-8')
           scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)["\']', html)
@@ -40,6 +46,14 @@ jobs:
           total_bytes = sum(Path(s).stat().st_size for s in local_scripts)
           print(f'Initial scripts: {len(local_scripts)}')
           print(f'Initial JavaScript bytes: {total_bytes:,}')
+
+          compressed = sum(len(gzip.compress(Path(s).read_bytes(), compresslevel=6)) for s in local_scripts)
+          print(f'Initial JavaScript gzip bytes: {compressed:,}')
+          for metric, value, limit in [('raw bytes', total_bytes, 900_000),
+                                       ('gzip bytes', compressed, 325_000),
+                                       ('requests', len(local_scripts), 37)]:
+              if value >= limit:
+                  print(f'::warning::Startup JS {metric} reached {value:,} (warning at {limit:,})')
 
           if len(local_scripts) > 37:
               raise SystemExit('Performance regression: index.html loads more than 37 JavaScript files.')

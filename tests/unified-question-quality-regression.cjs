@@ -12,6 +12,13 @@ const sandbox={window:{},localStorage:{getItem:key=>persisted.get(key)??null,set
 sandbox.window=sandbox;vm.createContext(sandbox);
 for(const file of scripts){try{vm.runInContext(fs.readFileSync(file,'utf8'),sandbox,{filename:file});}catch(e){}}
 
+// CED SPS-7.C.2 places the Gender Inequality Index among development measures.
+const indicator=sandbox.APHG_AUTHENTIC_STIMULUS_QUESTIONS.find(q=>q.id==="authv3-u7-hdi-3");
+assert.equal(indicator.topic,"7.3");
+for(const stem of ["Deindustrialization","Changes in the world economy"]){
+  assert.equal(sandbox.APHGTopicSkillMastery.topicFromQuestion(["Unit 7",stem]),"7.7");
+}
+
 const curated=Array.from(sandbox.APHG_UNIFIED_AP_BANK||[]);
 assert.equal(curated.length,21,'unified bank must provide three original application questions for each unit');
 const expectedTopics={
@@ -49,6 +56,27 @@ for(let unit=1;unit<=7;unit++){
 }
 
 console.log('Unified question quality passed: 21 original application items rotate across three balanced exams, with no definition-matching stems.');
+
+// Check quick review rotation even in units without supplemental content.
+for(let unit=1;unit<=7;unit++){
+  const first=sandbox.__unitReviewBuild(unit,10,'quick');
+  const next=sandbox.__unitReviewBuild(unit,10,'quick');
+  const covered=new Set([...first,...next].map(q=>q.topic));
+  for(const topic of sandbox.__unitReviewTopics[unit]){
+    assert.ok(covered.has(topic),'Two quick reviews must reach '+topic);
+  }
+  const recent=new Set(first.map(q=>q.id));
+  const pool=sandbox.__unitReviewVariants(unit).filter(q=>!q.quality);
+  assert.equal(recent.size,10);
+  assert.equal(new Set(next.map(q=>q.id)).size,10);
+  for(const q of next){
+    assert.ok(q.choices.includes(q.answer));
+    if(recent.has(q.id)){
+      assert.ok(!pool.some(p=>p.topic===q.topic&&!recent.has(p.id)),
+        'Unit '+unit+' repeated a question with a fresh alternative for '+q.topic);
+    }
+  }
+}
 
 // Exercise the same deck builder the Unit Review buttons call.
 for(let unit=1;unit<=4;unit++){
