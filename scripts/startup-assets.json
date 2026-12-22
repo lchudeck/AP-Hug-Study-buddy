@@ -28,18 +28,12 @@
     ]
   },
   {
-    "file": "unit1-question-bank-v3.js",
-    "defer": false,
+    "file": "unit-question-banks.js",
     "sources": [
-      "unit1-question-bank-v3.js"
-    ]
-  },
-  {
-    "file": "units2-7-question-bank-v3.js",
-    "defer": false,
-    "sources": [
+      "unit1-question-bank-v3.js",
       "units2-7-question-bank-v3.js"
-    ]
+    ],
+    "defer": false
   },
   {
     "file": "exam-lab.js",
@@ -119,53 +113,17 @@
     ]
   },
   {
-    "file": "visual-practice-3-7.js",
-    "defer": false,
+    "file": "visual-stimuli.js",
     "sources": [
-      "visual-practice-3-7.js"
-    ]
-  },
-  {
-    "file": "image-mcq-bank.js",
-    "defer": false,
-    "sources": [
-      "image-mcq-bank.js"
-    ]
-  },
-  {
-    "file": "stimulus-sets.js",
-    "defer": false,
-    "sources": [
-      "stimulus-sets.js"
-    ]
-  },
-  {
-    "file": "stimulus-sets-extra.js",
-    "defer": false,
-    "sources": [
-      "stimulus-sets-extra.js"
-    ]
-  },
-  {
-    "file": "real-data-stimulus.js",
-    "defer": false,
-    "sources": [
-      "real-data-stimulus.js"
-    ]
-  },
-  {
-    "file": "authentic-stimulus-v3.js",
-    "defer": false,
-    "sources": [
-      "authentic-stimulus-v3.js"
-    ]
-  },
-  {
-    "file": "adaptive-stimulus-v2.js",
-    "defer": false,
-    "sources": [
+      "visual-practice-3-7.js",
+      "image-mcq-bank.js",
+      "stimulus-sets.js",
+      "stimulus-sets-extra.js",
+      "real-data-stimulus.js",
+      "authentic-stimulus-v3.js",
       "adaptive-stimulus-v2.js"
-    ]
+    ],
+    "defer": false
   },
   {
     "file": "unit-review.js",
@@ -197,18 +155,12 @@
     ]
   },
   {
-    "file": "frq-part-scoring.js",
-    "defer": false,
+    "file": "frq-scoring-feedback.js",
     "sources": [
-      "frq-part-scoring.js"
-    ]
-  },
-  {
-    "file": "frq-feedback-polish.js",
-    "defer": false,
-    "sources": [
+      "frq-part-scoring.js",
       "frq-feedback-polish.js"
-    ]
+    ],
+    "defer": false
   },
   {
     "file": "pr6-frq-polish.js",
@@ -246,25 +198,13 @@
     ]
   },
   {
-    "file": "topic-skill-adaptive.js",
-    "defer": false,
+    "file": "adaptive-practice.js",
     "sources": [
-      "topic-skill-adaptive.js"
-    ]
-  },
-  {
-    "file": "adaptive-coach-v2.js",
-    "defer": false,
-    "sources": [
-      "adaptive-coach-v2.js"
-    ]
-  },
-  {
-    "file": "stimulus-clusters-frq-v4.js",
-    "defer": false,
-    "sources": [
+      "topic-skill-adaptive.js",
+      "adaptive-coach-v2.js",
       "stimulus-clusters-frq-v4.js"
-    ]
+    ],
+    "defer": false
   },
   {
     "file": "freshman-ux-guard-v1.js",
@@ -295,18 +235,12 @@
     ]
   },
   {
-    "file": "ced-content-audit-fixes.js",
-    "defer": false,
+    "file": "ced-corrections.js",
     "sources": [
-      "ced-content-audit-fixes.js"
-    ]
-  },
-  {
-    "file": "ced-final-audit-patch.js",
-    "defer": false,
-    "sources": [
+      "ced-content-audit-fixes.js",
       "ced-final-audit-patch.js"
-    ]
+    ],
+    "defer": false
   },
   {
     "file": "student-proof-v1.js",

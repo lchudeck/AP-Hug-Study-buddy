@@ -15,7 +15,7 @@ const url=process.env.SMOKE_URL||'http://127.0.0.1:8765/';
    const actual=await res.body(),expected=fs.readFileSync('assets/'+entry.file);assert.ok(actual.equals(expected),'Deployed asset mismatch: '+entry.file);
    assert.equal(new URL(src,url).searchParams.get('v'),crypto.createHash('sha256').update(actual).digest('hex').slice(0,16));
   }
-  console.log('All 48 served assets match this commit and their content versions.');
+  console.log('All served assets match this commit and their content versions.');
   await page.locator('#nav button').filter({hasText:/Unit Review/}).click();
   await page.locator('[onclick="urUnit(2)"]').click();
   const startsBefore=await page.evaluate(()=>dataLayer.filter(x=>x[0]==='event'&&x[1]==='practice_started').length);

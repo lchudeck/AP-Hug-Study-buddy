@@ -38,16 +38,15 @@
     }
     const buttons=[...nav.querySelectorAll('button')];
     buttons.forEach((b,i)=>{
-      const text=b.textContent.trim();
+      const text=b.textContent.trim(), classes=b.classList;
       const hide=hiddenTopLevel.some(re=>re.test(text));
-      b.hidden=hide;
-      b.classList.toggle('nav-consolidated-hidden',hide);
-      b.classList.remove('nav-core','nav-more');
-      if(!hide){
-        b.classList.add(i===0||primary.some(re=>re.test(text))?'nav-core':'nav-more');
-        b.setAttribute('aria-label',text);
-      }
-      if(i===0)b.classList.add('nav-first');
+      if(b.hidden!==hide)b.hidden=hide;
+      classes.toggle('nav-consolidated-hidden',hide);
+      const core=!hide&&(i===0||primary.some(re=>re.test(text)));
+      classes.toggle('nav-core',core);
+      classes.toggle('nav-more',!hide&&!core);
+      if(!hide&&b.getAttribute('aria-label')!==text)b.setAttribute('aria-label',text);
+      if(i===0)classes.toggle('nav-first',true);
     });
     nav.classList.toggle('nav-has-more',buttons.some(b=>!b.hidden&&b.classList.contains('nav-more')));
   }
