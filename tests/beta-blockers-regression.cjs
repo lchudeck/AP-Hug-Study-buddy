@@ -61,11 +61,17 @@ if(!process.env.APHG_BETA_TEST_CHILD){
 
       w.eval('active="home"');w.render();
       [...app.querySelectorAll('button')].find(b=>b.textContent.includes('I don’t know how to write an FRQ')).click();
+      // The home shortcut opens guided practice. Unit 4 uses the classic scaffold.
+      assert.equal(app.querySelectorAll('.frq-task-card').length,7);
+      assert.ok(app.querySelector('#mainAnswer'));
+      const chooser=app.querySelector('#guidedPrompt');
+      chooser.value='3';
+      chooser.dispatchEvent(new w.Event('change',{bubbles:true}));
       assert.match(app.textContent,/What you are answering/);
       assert.match(app.textContent,/Part A —/);
       assert.match(app.textContent,/Build your answer — one point at a time/);
       assert.ok(app.querySelector('.frq-task-card')&&app.querySelector('.scaffold-box'));
-      const causalAnswer='Working-age immigrants can fill vacant jobs, increasing the available labor force.';
+      const causalAnswer='A shared regional identity can build support for transferring power to local government.';
       const field=app.querySelector('[placeholder="Write part D here..."]');
       field.value=causalAnswer;field.dispatchEvent(new w.Event('input',{bubbles:true}));
       [...app.querySelectorAll('button')].find(b=>b.textContent.includes('Build my full answer')).click();

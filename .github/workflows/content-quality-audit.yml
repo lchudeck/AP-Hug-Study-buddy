@@ -107,3 +107,8 @@ jobs:
           console.log('Content structure passed. Core quiz counts:',Object.fromEntries(units),'Expanded/stimulus questions:',expanded.length,'Visual questions:',visualQuestions.length);
           console.log('Missed-question policy passed: exact stem excluded; Unit Review uses a different validated item from the same CED topic when available.');
           NODE
+      - name: Check unit review coverage and Coach scoring boundaries
+        run: |
+          npm install --no-save --no-package-lock jsdom@26
+          node tests/unified-question-quality-regression.cjs
+          node tests/coach-boundaries.cjs

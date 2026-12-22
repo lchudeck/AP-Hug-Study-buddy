@@ -34,7 +34,16 @@
     // Cover every CED topic, preferring an unseen item. Then use every remaining
     // unseen question before repeating anything from the previous attempt.
     const candidates=prioritize?[...fresh,...recent].sort((a,b)=>rank(b)-rank(a)):[...fresh,...recent];
-    for(const t of TOPICS[unit])add(candidates.find(q=>q.topic===t));
+    // A short deck cannot fit every topic. Give omitted topics the first
+    // slots next time, then prefer topics with a different question available.
+    let topics=TOPICS[unit];
+    if(count<topics.length){
+      const last=new Set(recent.map(q=>q.topic));
+      const available=new Set(fresh.map(q=>q.topic));
+      const priority=t=>!last.has(t)?0:available.has(t)?1:2;
+      topics=shuffle(topics).sort((a,b)=>priority(a)-priority(b));
+    }
+    for(const t of topics)add(candidates.find(q=>q.topic===t));
     for(const q of candidates)add(q);
     let deck=picked.map(q=>({...q,choices:shuffle(q.choices)}));if(mode==='challenge')deck=deck.sort((a,b)=>(b.stimulus?1:0)-(a.stimulus?1:0));else deck=shuffle(deck);
     memory[key]=(rotate?history.filter(id=>!used.has(id)):[]).concat([...used]).slice(-100);saveSeen(memory);return deck;
