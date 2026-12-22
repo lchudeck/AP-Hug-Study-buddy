@@ -11,7 +11,7 @@ const manifest=require('./startup-assets.json');
     const parts=[];
     for(const source of entry.sources){
       // No compression, property mangling, or top-level renaming. Each original
-      // script is parsed independently; combining the two IIFEs preserves order.
+      // script is parsed independently; combining adjacent IIFEs preserves order.
       const result=await minify(fs.readFileSync(source,'utf8'),{compress:false,mangle:{toplevel:false},format:{comments:false}});
       parts.push(result.code);
     }

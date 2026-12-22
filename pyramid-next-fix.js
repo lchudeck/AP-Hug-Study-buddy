@@ -18,7 +18,12 @@
     const anchor=[...app.querySelectorAll('.box-good,.explain-good,.callout')].find(x=>x.compareDocumentPosition(correct)&Node.DOCUMENT_POSITION_PRECEDING);
     (anchor||feedback||correct).insertAdjacentElement('afterend',btn);
   }
-  const obs=new MutationObserver(()=>requestAnimationFrame(addNext));
-  function start(){const app=document.getElementById('app');if(app)obs.observe(app,{childList:true,subtree:true,attributes:true,classFilter:['class']});addNext();}
+  let pending=false;
+  const obs=new MutationObserver(()=>{
+    if(pending)return;
+    pending=true;
+    requestAnimationFrame(()=>{pending=false;addNext();});
+  });
+  function start(){const app=document.getElementById('app');if(app)obs.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});addNext();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

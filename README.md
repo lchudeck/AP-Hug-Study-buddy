@@ -27,6 +27,7 @@ NODE_PATH=/tmp/aphg-assets/node_modules node scripts/build-startup-assets.cjs
 ```
 
 `scripts/startup-assets.json` preserves execution order and the deferred accessibility
-script. Only the adjacent reflection and mini-FRQ IIFEs share a request. No content
-is removed or deferred; global names are preserved. CI checks generated/source
-synchronization and the unchanged 48-script / 1,000,000-byte budget.
+script. Adjacent, independently scoped scripts share requests for unit banks,
+visual stimuli, adaptive practice, reflection, FRQ scoring and CED corrections.
+Keep source order intact when regrouping. A change invalidates the entire group.
+CI checks source synchronization and a 37-script / 1,000,000-byte budget.

@@ -17,7 +17,7 @@
   const synonymIndex=new Map();
   SYNONYM_GROUPS.forEach((g,i)=>g.forEach(w=>synonymIndex.set(STEM(w),i)));
 
-  function norm(s){return String(s||'').toLowerCase().replace(/another country/g,'another-country').replace(/third party/g,'third-party').replace(/[^a-z0-9\s'-]/g,' ').replace(/\s+/g,' ').trim();}
+  function norm(s){return String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/another country/g,'another-country').replace(/third party/g,'third-party').replace(/[^a-z0-9\s'-]/g,' ').replace(/\s+/g,' ').trim();}
   function words(s){return norm(s).split(' ').filter(Boolean).map(STEM);}
   function contentWords(s){return words(s).filter(w=>w.length>3&&!STOP.has(w));}
   function extractPart(letter,full){
@@ -141,7 +141,7 @@
       [/^define sovereignty/, /(?:(?:authority|power|right).{0,45}(?:govern|rule|control).{0,35}(?:itself|territory|independent|own)|(?:state|country) can (?:govern|rule) itself)/, /(?:no|loses?|lacks?).{0,15}(?:authority|power|right)|controlled from outside|external control/, 'State sovereignty means authority to govern its territory independently.'],
       [/^(?:apply the concept of centrifugal force|explain how a centrifugal force)/, /\b(?!)\b/, /centrifugal forces? (?:unites?|brings? (?:the country|people) together|strengthens? (?:national unity|the state))/, 'A centrifugal force can pull a state apart. Explain how a distinct regional identity can increase demands for autonomy. A centripetal force can unite a state.'],
       [/explain why dairy|explain why.*market gardening/, /(?:near|close).{0,30}market.{0,100}(?:spoil|perish|transport.{0,20}cost|cost.{0,20}transport)|(?:spoil|perish).{0,90}(?:near|close).{0,20}market/, /(?:far|distant|away) from (?:the )?market|less costly.{0,25}distance/, 'Connect proximity to the market with reduced spoilage or transportation costs for perishable products.'],
-      [/negative effect of gentrification/, /(?:rising|higher|increased|increase in).{0,25}(?:rent|cost|tax).{0,70}(?:unaffordable|displac|force.{0,15}(?:leave|move)|cannot afford|can t afford)|displac.{0,65}(?:rising|higher|increased).{0,20}(?:rent|cost|tax)/, /more affordable|(?:reduce|prevent|stop|less).{0,20}displac|keep.{0,30}residents|lower.{0,15}(?:rent|cost)/, 'Explain how higher rents or taxes make housing unaffordable and can displace longtime residents.'],
+      [/negative effect of gentrification/, /(?:rising|higher|increased|increase in).{0,25}(?:rent|cost|tax).{0,70}(?:unaffordable|displac|force.{0,15}(?:leave|move)|cannot afford|can[' ]t afford)|displac.{0,65}(?:rising|higher|increased).{0,20}(?:rent|cost|tax)/, /more affordable|(?:reduce|prevent|stop|less).{0,20}displac|keep.{0,30}residents|lower.{0,15}(?:rent|cost)/, 'Explain how higher rents or taxes make housing unaffordable and can displace longtime residents.'],
       [/^define (?:hdi|human development index)/, /^(?=.*\b(?:income|gni|standard of living)\b)(?=.*\b(?:education|schooling)\b)(?=.*\blife expectancy\b)/, /military|total population/, 'HDI combines income, education, and life expectancy. All three dimensions are needed.'],
       [/explain how improved transportation can affect market access/, /(?:roads?|rail|transportation).{0,80}(?:reach|connect|access).{0,35}(?:buyers|consumers|customer|market)/, /fewer buyers|reduce.{0,20}access/, 'Connect better transportation to reaching more buyers or markets through lower travel time or cost.']
     ];
@@ -152,7 +152,7 @@
     const modelMatch=bare(t)===bare(norm(model));
     const contradiction=rule&&rule[2].test(t);
     const negText=rule&&rule[4]?t.replace(new RegExp(rule[4].source,'g'),' '):t;
-    const negated=/\b(not|never|no|cannot|can't|doesn't|without)\b/.test(negText.replace(/cannot afford|can t afford/g,''));
+    const negated=/\b(not|never|no|cannot|can'?t|doesn'?t|don'?t|isn'?t|aren'?t|won'?t|without)\b/.test(negText.replace(/cannot afford|can[' ]t afford/g,''));
     const earned=modelMatch||!!(rule&&!contradiction&&!negated&&rule[1].test(t));
     if(!earned&&!contradiction&&offTask(part,text))return tooBrief(part,rule&&rule[3]);
     return {letter,verb,earned,status:earned?'verified':'unverified',contradiction:!!contradiction,criterion:rule&&rule[3],coachingOnly:!earned,

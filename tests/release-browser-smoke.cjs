@@ -8,14 +8,23 @@ const url=process.env.SMOKE_URL||'http://127.0.0.1:8765/';
  try{
   const response=await page.goto(url,{waitUntil:'networkidle'});assert.equal(response.status(),200);
   assert.match(await page.locator('body').innerText(),/Study Buddy/);
+  const mapUrls=await page.evaluate(()=>Object.values(REAL_MAP_IMAGES));
+  assert.equal(mapUrls.length,2);
+  for(const path of mapUrls){
+   assert.match(path,/^data\/[a-z-]+-[a-f0-9]{12}\.(jpg|png)$/);
+   const hash=crypto.createHash('sha256').update(fs.readFileSync(path)).digest('hex');
+   assert.ok(path.includes(hash.slice(0,12)));
+   assert.equal(await page.evaluate(path=>performance.getEntriesByName(new URL(path,location.href).href).length,path),0);
+  }
   const manifest=require('../scripts/startup-assets.json');
   for(const entry of manifest){
    const tag=page.locator(`script[src^="assets/${entry.file}?"]`);assert.equal(await tag.count(),1);
    const src=await tag.getAttribute('src'),res=await page.request.get(new URL(src,url).href);assert.equal(res.status(),200);
-   const actual=await res.body(),expected=fs.readFileSync('assets/'+entry.file);assert.ok(actual.equals(expected),'Deployed asset mismatch: '+entry.file);
+   const actual=await res.body(),expected=fs.readFileSync('assets/'+entry.file);assert.doesNotMatch(actual.toString(),/data:image\/[\w.+-]+;base64,[A-Za-z0-9+/]{16384}/,'Large embedded image in '+entry.file);
+   assert.ok(actual.equals(expected),'Deployed asset mismatch: '+entry.file);
    assert.equal(new URL(src,url).searchParams.get('v'),crypto.createHash('sha256').update(actual).digest('hex').slice(0,16));
   }
-  console.log('All 48 served assets match this commit and their content versions.');
+  console.log('All served assets match this commit and their content versions.');
   await page.locator('#nav button').filter({hasText:/Unit Review/}).click();
   await page.locator('[onclick="urUnit(2)"]').click();
   const startsBefore=await page.evaluate(()=>dataLayer.filter(x=>x[0]==='event'&&x[1]==='practice_started').length);
