@@ -59,3 +59,14 @@
   for = "/data/census-population-c2f8ae3cdf07.png"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Bump the matching URL versions in final-freshman-polish.js when changing geometry.
+[[headers]]
+  for = "/data/world-political-map-110m.json"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/data/us-state-map-2020.json"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

@@ -50,6 +50,23 @@ for(let unit=1;unit<=7;unit++){
 
 console.log('Unified question quality passed: 21 original application items rotate across three balanced exams, with no definition-matching stems.');
 
+// Check quick review rotation even in units without supplemental content.
+for(let unit=1;unit<=7;unit++){
+  const first=sandbox.__unitReviewBuild(unit,10,'quick');
+  const next=sandbox.__unitReviewBuild(unit,10,'quick');
+  const recent=new Set(first.map(q=>q.id));
+  const pool=sandbox.__unitReviewVariants(unit).filter(q=>!q.quality);
+  assert.equal(recent.size,10);
+  assert.equal(new Set(next.map(q=>q.id)).size,10);
+  for(const q of next){
+    assert.ok(q.choices.includes(q.answer));
+    if(recent.has(q.id)){
+      assert.ok(!pool.some(p=>p.topic===q.topic&&!recent.has(p.id)),
+        'Unit '+unit+' repeated a question with a fresh alternative for '+q.topic);
+    }
+  }
+}
+
 // Exercise the same deck builder the Unit Review buttons call.
 for(let unit=1;unit<=4;unit++){
   const quick=sandbox.__unitReviewBuild(unit,10,'quick');

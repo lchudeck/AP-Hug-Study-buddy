@@ -60,8 +60,12 @@ async function run(browser, viewport) {
   assert.equal(await page.locator('#mainAnswer').inputValue(), classic);
   console.log(JSON.stringify({viewport, classic, unitIsolation:true, refresh:true, differentiatedFeedback:true}));
 
+  const lessonRequests=()=>page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('/frq-self-score.js')).length);
+  assert.equal(await lessonRequests(),0);
   for(const fixture of fixtures){
     await page.getByRole('button',{name:fixture.lesson,exact:true}).click();
+    await pilot.waitFor();
+    assert.equal(await lessonRequests(),1);
     const initialChart = await pilot.locator('svg').count() ? await pilot.locator('svg').innerHTML() : '';
     assert.equal(await pilot.getByText(/Compare a 1-point example/).count(),0);
     await click('I’m stuck');
